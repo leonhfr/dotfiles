@@ -14,6 +14,12 @@ mcp_user_installed() {
   jq -e --arg n "$1" '(.mcpServers // {}) | has($n)' "$CLAUDE_JSON" > /dev/null 2>&1
 }
 
+# Succeeds when the user-scope MCP $1 runs command $2 with the JSON args array $3.
+mcp_user_matches() {
+  jq -e --arg n "$1" --arg c "$2" --argjson a "$3" \
+    '.mcpServers[$n] | .command == $c and (.args // []) == $a' "$CLAUDE_JSON" > /dev/null 2>&1
+}
+
 {{ $mcps := concat (.claude_mcps.common | default (list)) (index .claude_mcps .machine | default (list)) -}}
 
 echo "[dotfiles] Removing unmanaged Claude user-scope MCPs"
@@ -40,6 +46,12 @@ fi
 echo "[dotfiles] Installing Claude user-scope MCPs"
 
 {{ range $mcps -}}
+{{ if not (index . "url") -}}
+if mcp_user_installed {{ .name | quote }} && ! mcp_user_matches {{ .name | quote }} {{ (index . "command") | quote }} {{ index . "args" | default (list) | toJson | squote }}; then
+  echo "  Replacing {{ .name }}"
+  claude mcp remove {{ .name | quote }} -s user
+fi
+{{ end -}}
 if ! mcp_user_installed {{ .name | quote }}; then
   echo "  Adding {{ .name }}"
 {{ if index . "url" -}}
