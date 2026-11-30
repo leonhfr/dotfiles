@@ -119,7 +119,7 @@ When you edit a script, keep or add the correct trigger comment. Without it the 
 
 - `~/.zprofile` sets `OMP_PROFILE={{ .machine }}`, so `omp` uses `~/.omp/profiles/<machine>/agent`. `.chezmoiignore` deploys only the matching profile.
 - Source: `home/dot_omp/profiles/<machine>/private_agent/`. Each profile's `AGENTS.md` symlinks into `~/.agents`, shared with Claude.
-- Managed: profile config, `AGENTS.md`, work MCP, models and hooks (`hooks/pre/`). Local only: auth, sessions, caches, memory (`~/.omp/agent/**` is ignored).
+- Managed: profile config, `AGENTS.md`, work MCP, models, hooks (`hooks/pre/`) and extensions (`extensions/`). Local only: auth, sessions, caches, memory (`~/.omp/agent/**` is ignored).
 
 ## Custom scripts (`home/dot_local/bin/`)
 
