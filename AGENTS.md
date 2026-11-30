@@ -121,6 +121,12 @@ When you edit a script, keep or add the correct trigger comment. Without it the 
 - Source: `home/dot_omp/profiles/<machine>/private_agent/`. Each profile's `AGENTS.md` symlinks into `~/.agents`, shared with Claude.
 - Managed: profile config, `AGENTS.md`, work MCP, models, hooks (`hooks/pre/`) and extensions (`extensions/`). Local only: auth, sessions, caches, memory (`~/.omp/agent/**` is ignored).
 
+## pi harness
+
+- The work pi package is a repo in `encrypted_repos.yaml`, cloned by ghq. `run_onchange_after_31_pi_harness.sh.tmpl` runs the work-only body in `home/.chezmoitemplates/encrypted_pi_harness_work.sh`: it writes a `post-merge` hook into the clone, runs `pnpm install --frozen-lockfile`, and appends the clone to `packages` in `~/.pi/agent/settings.json` (merge, other keys kept).
+- Updates: `repos pull` pulls the clone, and the hook reruns `pnpm install` when `package.json` or the lockfile changes. The script also reruns weekly.
+- `~/.pi` is not managed: pi writes it at runtime. Edgee login, MCP servers and semble come from the package's own `pnpm run setup`, run once by hand.
+
 ## Custom scripts (`home/dot_local/bin/`)
 
 Deployed to `~/.local/bin`. `executable_` prefix makes them runnable.

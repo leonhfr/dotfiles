@@ -113,7 +113,9 @@ brews:
     - pdfcpu
     - pgcli
     - pkgconf
+    - pnpm
     - saxon
+    - uv
     # - tfswitch
 
 casks:
